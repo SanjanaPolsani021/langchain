@@ -1,42 +1,66 @@
-# LangGraph Final Code
+# LangGraph SkillMap Example
 
-An example LangGraph project that demonstrates a SkillMap-style agent workflow. The notebook uses the same model and tools as the SkillMap agent, while the agent dynamically decides the steps.
+A runnable beginner-friendly LangGraph workflow in Jupyter Notebook. The graph maintains task state, creates a short plan, and produces a summarized result.
 
-## Contents
+## Project files
 
-- [file_Langgraph final code.ipynb](file_Langgraph%20final%20code.ipynb) - the complete Jupyter notebook
+- [file_Langgraph final code.ipynb](file_Langgraph%20final%20code.ipynb) — notebook implementation
+- [requirements.txt](requirements.txt) — Python dependencies
+- [.gitignore](.gitignore) — ignored Python and environment files
+- [LICENSE](LICENSE) — MIT License
 
 ## Requirements
 
 - Python 3.10 or newer
-- Google Gemini API key
-- Tavily API key
-- RapidAPI key
+- Jupyter or VS Code with a Python kernel
 
 ## Setup
 
-1. Open the notebook in VS Code or Jupyter Notebook.
-2. Select a Python 3.10+ kernel.
-3. Add your API keys to the environment:
+1. Clone the repository:
 
-```env
-GOOGLE_API_KEY=your-gemini-key
-TAVILY_API_KEY=your-tavily-key
-RAPIDAPI_KEY=your-rapidapi-key
+```bash
+git clone https://github.com/SanjanaPolsani021/langchain.git
+cd langchain
 ```
 
-## Installation
+2. Create and activate a virtual environment:
 
-Run the installation cells in the notebook. When installation finishes, restart the notebook kernel once, then continue with the remaining cells.
+```bash
+python -m venv .venv
+. .venv/Scripts/activate
+```
 
-## Usage
+3. Install dependencies:
 
-Open **file_Langgraph final code.ipynb**, run the cells in order, and provide the required API credentials. Do not commit real API keys or credentials to this repository.
+```bash
+pip install -r requirements.txt
+pip install notebook
+```
 
-## Security
+4. Open the notebook and select the project Python kernel:
 
-Keep API keys in environment variables or VS Code secrets. Revoke and replace any key that was accidentally exposed.
+```bash
+jupyter notebook "file_Langgraph final code.ipynb"
+```
+
+## Workflow
+
+The example graph contains two nodes:
+
+1. **Planner** — converts the input task into a short plan.
+2. **Executor** — combines the plan and task into a final result.
+
+## Example output
+
+```text
+Completed workflow for: Build a LangGraph agent
+Plan: Understand: Build a LangGraph agent -> Choose the required steps -> Summarize the outcome
+```
+
+## API keys
+
+The basic example does not require API keys. If you extend it with Gemini, Tavily, or another external service, store credentials in a local `.env` file and never commit that file.
 
 ## License
 
-Add a license if you plan to share or distribute this project publicly.
+This project is licensed under the [MIT License](LICENSE).
